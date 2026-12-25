@@ -13,3 +13,10 @@ jobs:
   welcome: # job name
     name: Post welcome comment
     runs-on: ubuntu-latest #will run on the latest Ubuntu operating system
+#step 3: add a step to your workflow file
+#Steps are the building blocks of jobs, allowing you to automate tasks like checking out code, running commands, or using open source Actions. They run sequentially in the job's environment but as independent processes.
+    steps: 
+      - run: gh pr comment "$PR_URL" --body "Welcome to the repository!"
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        PR_URL: ${{ github.event.pull_request.html_url }}  
