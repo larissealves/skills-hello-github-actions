@@ -1,6 +1,15 @@
+# workflow
 name: Post welcome comment
 on: 
   pull_request:
     types: [opened]
   permissions:
     pull-requests: write
+
+#Step 2: job
+#A job is a group of steps that run together on the same runner within a workflow. Each job is defined under the jobs section and runs independently and in parallel by default.
+
+jobs:
+  welcome: # job name
+    name: Post welcome comment
+    runs-on: ubuntu-latest #will run on the latest Ubuntu operating system
