@@ -1,22 +1,15 @@
-# workflow
 name: Post welcome comment
-on: 
+on:
   pull_request:
     types: [opened]
-  permissions:
-    pull-requests: write
-
-#Step 2: job
-#A job is a group of steps that run together on the same runner within a workflow. Each job is defined under the jobs section and runs independently and in parallel by default.
-
+permissions:
+  pull-requests: write
 jobs:
-  welcome: # job name
+  welcome:
     name: Post welcome comment
-    runs-on: ubuntu-latest #will run on the latest Ubuntu operating system
-#step 3: add a step to your workflow file
-#Steps are the building blocks of jobs, allowing you to automate tasks like checking out code, running commands, or using open source Actions. They run sequentially in the job's environment but as independent processes.
-    steps: 
+    runs-on: ubuntu-latest
+    steps:
       - run: gh pr comment "$PR_URL" --body "Welcome to the repository!"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_URL: ${{ github.event.pull_request.html_url }}  
+          PR_URL: ${{ github.event.pull_request.html_url }}
